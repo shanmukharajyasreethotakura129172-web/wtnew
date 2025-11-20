@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sweet Fution— Desserts Shop</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='85' font-size='90'>🍰</text></svg>">
+<style>
+  :root{
+    --bg:#fff7f3;
+    --card:#ffffff;
+    --accent:#ff7ab6;
+    --accent-2:#ffde7a;
+    --muted:#8a7c7a;
+    --glass: rgba(255,255,255,0.6);
+    --shadow: 0 8px 24px rgba(122,96,112,0.12);
+    --radius:18px;
+    --radius-sm:12px;
+    --max-width:1100px;
+    --gap:20px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg,var(--bg), #fff0f6 60%);
+    color:#331b2b;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.4;
+    padding:36px 18px;
+    display:flex;
+    justify-content:center;
+  }
+
+  .container{
+    width:100%;
+    max-width:var(--max-width);
+  }
+
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+    margin-bottom:28px;
+  }
+  .brand{
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+  .logo{
+    width:64px;height:64px;border-radius:14px;
+    background:linear-gradient(135deg,var(--accent),#ff9bb3);
+    display:grid;place-items:center;
+    box-shadow: var(--shadow);
+    transform: translateZ(0);
+  }
+  .brand h1{
+    margin:0;font-size:20px;letter-spacing:0.2px;
+  }
+  .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+  nav{
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+  .btn{
+    border:0;padding:10px 14px;border-radius:12px;font-weight:600;
+    background:var(--card);box-shadow:var(--shadow);cursor:pointer;
+  }
+  .btn.primary{
+    background:linear-gradient(90deg,var(--accent),#ff9f96); color:white;
+    border-radius:14px;
+  }
+
+  /* Hero */
+  .hero{
+    display:grid;
+    grid-template-columns: 1fr 420px;
+    gap: var(--gap);
+    align-items:center;
+    margin-bottom:28px;
+  }
+  .hero-card{
+    padding:28px;border-radius:var(--radius); background:linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,255,255,0.9));
+    box-shadow:var(--shadow);
+    backdrop-filter: blur(6px);
+  }
+  .hero-title{font-size:28px;margin:0 0 8px}
+  .hero-sub{color:var(--muted);margin:0 0 20px}
+  .search{
+    display:flex;gap:12px;
+  }
+  .search input{
+    flex:1;padding:12px 14px;border-radius:12px;border:1px solid #f0dbe0;
+    outline:none;background:transparent;
+    font-size:14px;
+  }
+  .search button{padding:12px;border-radius:12px;border:0;background:var(--accent);color:white;font-weight:700;cursor:pointer}
+
+  /* showcase (SVG dessert) */
+  .showcase{
+    display:flex;flex-direction:column;gap:12px;align-items:center;
+    justify-content:center;padding:18px;border-radius:14px;background:linear-gradient(180deg,#fff0f7, #fff6f9);
+  }
+
+  /* cards grid */
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--gap);
+    margin-bottom:28px;
+  }
+
+  .card{
+    background:var(--card); border-radius:var(--radius-sm); padding:16px;
+    box-shadow: 0 6px 18px rgba(96,72,84,0.08);
+    transition: transform .22s ease, box-shadow .22s ease;
+    display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;
+  }
+  .card:hover{transform: translateY(-8px); box-shadow: 0 18px 40px rgba(100,60,90,0.12)}
+  .price{font-weight:800;font-size:18px}
+  .muted{color:var(--muted);font-size:13px}
+
+  .card-actions{display:flex;gap:10px;width:100%;justify-content:space-between}
+  .add{flex:1;padding:10px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent-2),#ffd199);font-weight:700;cursor:pointer}
+  .fav{width:44px;border-radius:10px;border:0;background:#fff0f3;cursor:pointer}
+
+  /* footer */
+  footer{display:flex;justify-content:space-between;align-items:center;padding:16px;border-radius:12px;background:linear-gradient(90deg,#fff,#fff0f6);box-shadow:var(--shadow)}
+  .small{font-size:13px;color:var(--muted)}
+
+  /* responsive */
+  @media (max-width:900px){
+    .hero{grid-template-columns: 1fr; text-align:center}
+    header{flex-direction:column;align-items:flex-start;gap:12px}
+    nav{align-self:stretch; justify-content:space-between}
+  }
+
+  /* tiny decorative CSS for SVGs */
+  .icon{
+    width:120px;height:120px;display:block;
+  }
+
+  /* subtle floating animation for icons */
+  @keyframes floaty{
+    0%{transform:translateY(0)}
+    50%{transform:translateY(-8px)}
+    100%{transform:translateY(0)}
+  }
+  .float{animation: floaty 4s ease-in-out infinite}
+
+  /* ribbon badge */
+  .badge{
+    display:inline-block;background:linear-gradient(90deg,#9df1ff,#7ae3ff);
+    color:#053d4f;padding:8px 12px;border-radius:999px;font-weight:800;font-size:13px;
+    box-shadow:0 8px 22px rgba(30,120,140,0.08)
+  }
+
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <!-- small inline cake icon -->
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 12h18v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7z" fill="#fff2f6"/>
+            <path d="M7 12V9a3 3 0 0 1 6 0v3" stroke="#fff" stroke-width="0.6" opacity="0.6"/>
+            <circle cx="8.5" cy="6.2" r="0.8" fill="#ffecf2"/>
+            <circle cx="13.5" cy="6.2" r="0.8" fill="#ffe4ef"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Sweet Fussion</h1>
+          <p>Handmade treats • Fresh daily</p>
+        </div>
+      </div>
+
+      <nav>
+        <span class="badge">Free delivery ₹99+</span>
+        <button class="btn">Menu</button>
+        <button class="btn primary">Cart — ₹0</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <h2 class="hero-title">Welcome to Sweet Haven</h2>
+        <p class="hero-sub">Discover cakes, cupcakes, ice creams and more — crafted with love and fluttering sprinkles.</p>
+
+        <div class="search" role="search" aria-label="Search desserts">
+          <input type="search" placeholder="Search cakes, donuts, cupcakes..." />
+          <button aria-label="Search">Search</button>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+          <small class="muted">Trending:</small>
+          <span class="badge">Salted Caramel</span>
+          <span class="badge">Raspberry Dream</span>
+          <span class="badge">Classic Chocolate</span>
+        </div>
+      </div>
+
+      <aside class="showcase" aria-hidden="false">
+        <!-- Big coded image: Layered cake (SVG) -->
+        <svg class="icon float" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Layered cake illustration">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1">
+              <stop offset="0" stop-color="#ffb3d1"/>
+              <stop offset="1" stop-color="#ff7ab6"/>
+            </linearGradient>
+            <linearGradient id="g2" x1="0" x2="1">
+              <stop offset="0" stop-color="#fff2c2"/>
+              <stop offset="1" stop-color="#ffd199"/>
+            </linearGradient>
+          </defs>
+          <rect rx="20" x="12" y="40" width="176" height="120" fill="url(#g2)"/>
+          <rect rx="18" x="22" y="28" width="156" height="30" fill="#fff6fb"/>
+          <g transform="translate(30,20)">
+            <ellipse cx="60" cy="25" rx="42" ry="12" fill="url(#g1)"/>
+            <!-- frosting drips -->
+            <path d="M8 28 q20 10 40 0 t44 0 v12 h-84z" fill="#fff0f6" opacity="0.9"/>
+            <!-- cherries / decorations -->
+            <circle cx="24" cy="22" r="6" fill="#ff3b6f"/>
+            <circle cx="60" cy="14" r="5" fill="#ff7a96"/>
+            <circle cx="96" cy="22" r="6" fill="#ea4c7c"/>
+          </g>
+          <!-- plate -->
+          <ellipse cx="100" cy="170" rx="80" ry="14" fill="#fff0f6" opacity="0.8"/>
+        </svg>
+
+        <div style="max-width:240px">
+          <h3 style="margin:0">Signature Layered Cake</h3>
+          <p class="muted" style="margin:6px 0 0">Vanilla sponge, rose buttercream, berry compote.</p>
+          <div style="margin-top:10px">
+            <strong class="price">₹899</strong>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <main>
+      <h3 style="margin:0 0 14px">Popular picks</h3>
+      <div class="grid" role="list">
+        <!-- Card 1: Cupcake -->
+        <article class="card" role="listitem" aria-labelledby="cupcake-title">
+          <!-- cupcake SVG -->
+          <svg class="icon" viewBox="0 0 120 120" role="img" aria-label="Cupcake">
+            <defs>
+              <linearGradient id="cg" x1="0" x2="1">
+                <stop offset="0" stop-color="#fff2f8"/>
+                <stop offset="1" stop-color="#ffd9ec"/>
+              </linearGradient>
+            </defs>
+            <rect x="12" y="48" rx="8" width="96" height="44" fill="#f6cfae"/>
+            <path d="M20 48 q20 -24 40 -6 q20 -18 40 6 l-80 0" fill="url(#cg)"/>
+            <circle cx="60" cy="30" r="6" fill="#ff6b9a"/>
+            <circle cx="44" cy="36" r="4" fill="#ffd199"/>
+          </svg>
+
+          <div>
+            <h4 id="cupcake-title" style="margin:0">Vanilla Cupcake</h4>
+            <p class="muted">Soft vanilla sponge with buttercream swirl.</p>
+            <div style="margin-top:8px">
+              <span class="price">₹149</span>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <button class="add">Add</button>
+            <button class="fav" aria-label="Add to favorites">♥</button>
+          </div>
+        </article>
+
+        <!-- Card 2: Ice cream -->
+        <article class="card" role="listitem" aria-labelledby="ice-title">
+          <svg class="icon" viewBox="0 0 120 120" role="img" aria-label="Ice cream">
+            <defs>
+              <linearGradient id="ig" x1="0" x2="1">
+                <stop offset="0" stop-color="#fffbd9"/>
+                <stop offset="1" stop-color="#ffe4a3"/>
+              </linearGradient>
+            </defs>
+            <path d="M60 16 q28 8 18 36 q-8 18 -36 18 q-28 0 -26 -24 q2 -22 44 -30z" fill="#ffdfe6"/>
+            <path d="M60 58 l18 34 h-36z" fill="#efc08a"/>
+            <circle cx="54" cy="36" r="6" fill="#ff9dbb"/>
+            <circle cx="70" cy="40" r="4" fill="#fff2c0"/>
+          </svg>
+
+          <div>
+            <h4 id="ice-title" style="margin:0">House Ice Cream</h4>
+            <p class="muted">Triple-scoop — chocolate, mango & raspberry.</p>
+            <div style="margin-top:8px">
+              <span class="price">₹199</span>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <button class="add">Add</button>
+            <button class="fav" aria-label="Add to favorites">♥</button>
+          </div>
+        </article>
+
+        <!-- Card 3: Donut -->
+        <article class="card" role="listitem" aria-labelledby="donut-title">
+          <svg class="icon" viewBox="0 0 120 120" role="img" aria-label="Donut">
+            <defs>
+              <radialGradient id="dg" cx="50%" cy="40%">
+                <stop offset="0" stop-color="#fff"/>
+                <stop offset="1" stop-color="#ffd9ec"/>
+              </radialGradient>
+            </defs>
+            <circle cx="60" cy="60" r="36" fill="#f6c2e0"/>
+            <circle cx="60" cy="60" r="14" fill="#fff7f8"/>
+            <!-- sprinkles -->
+            <rect x="44" y="46" width="4" height="10" rx="1" transform="rotate(20 46 51)" fill="#ff6b9a"/>
+            <rect x="70" y="50" width="4" height="10" rx="1" transform="rotate(-20 72 55)" fill="#ffd199"/>
+            <rect x="60" y="72" width="4" height="10" rx="1" transform="rotate(60 62 77)" fill="#8fe3ff"/>
+          </svg>
+
+          <div>
+            <h4 id="donut-title" style="margin:0">Glazed Donut</h4>
+            <p class="muted">Fluffy, light, with rainbow sprinkles.</p>
+            <div style="margin-top:8px">
+              <span class="price">₹89</span>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <button class="add">Add</button>
+            <button class="fav" aria-label="Add to favorites">♥</button>
+          </div>
+        </article>
+
+        <!-- Card 4: Cheesecake -->
+        <article class="card" role="listitem" aria-labelledby="cheese-title">
+          <svg class="icon" viewBox="0 0 120 120" role="img" aria-label="Cheesecake">
+            <rect x="14" y="36" rx="12" width="92" height="58" fill="#fff2e8"/>
+            <path d="M20 36 q40 -18 80 0 v30 q-40 18 -80 0z" fill="#ffefc7"/>
+            <circle cx="80" cy="46" r="6" fill="#ff6b9a"/>
+          </svg>
+
+          <div>
+            <h4 id="cheese-title" style="margin:0">Strawberry Cheesecake</h4>
+            <p class="muted">Creamy classic with strawberry glaze.</p>
+            <div style="margin-top:8px">
+              <span class="price">₹399</span>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <button class="add">Add</button>
+            <button class="fav" aria-label="Add to favorites">♥</button>
+          </div>
+        </article>
+
+        <!-- Card 5: Macarons -->
+        <article class="card" role="listitem" aria-labelledby="macro-title">
+          <svg class="icon" viewBox="0 0 120 120" role="img" aria-label="Macarons">
+            <rect x="10" y="44" rx="8" width="100" height="10" fill="#ffd199"/>
+            <rect x="10" y="58" rx="8" width="100" height="10" fill="#ffb3d1"/>
+            <rect x="10" y="72" rx="8" width="100" height="10" fill="#cfe7ff"/>
+            <circle cx="20" cy="49" r="4" fill="#fff"/>
+            <circle cx="100" cy="73" r="4" fill="#fff"/>
+          </svg>
+
+          <div>
+            <h4 id="macro-title" style="margin:0">Assorted Macarons</h4>
+            <p class="muted">Almondy, crisp shell — six-piece box.</p>
+            <div style="margin-top:8px">
+              <span class="price">₹249</span>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <button class="add">Add</button>
+            <button class="fav" aria-label="Add to favorites">♥</button>
+          </div>
+        </article>
+
+      </div>
+    </main>
+
+    <footer>
+      <div>
+        <div style="font-weight:800">Sweet Haven</div>
+        <div class="small">Made with ❤️ — Fresh daily, locally baked</div>
+      </div>
+      <div class="small">© <span id="year"></span> Sweet Haven — All rights reserved</div>
+    </footer>
+  </div>
+
+<script>
+  // small polish: set year and simple "add" feedback (no external state)
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Add-to-cart micro interaction (client-only)
+  document.querySelectorAll('.add').forEach(btn=>{
+    btn.addEventListener('click', e=>{
+      btn.textContent = 'Added ✓';
+      btn.disabled = true;
+      btn.style.opacity = 0.95;
+      setTimeout(()=>{ btn.textContent = 'Add'; btn.disabled=false; btn.style.opacity=1; }, 1400);
+      // update cart amount visually (demo)
+      const cart = document.querySelector('.btn.primary');
+      // naive increment for demo: find numeric in text
+      const txt = cart.textContent.match(/₹(\d+)/);
+      let val = txt ? parseInt(txt[1],10) : 0;
+      val += Math.floor(Math.random()*200)+50;
+      cart.textContent = 'Cart — ₹' + val;
+    });
+  });
+
+  // favorites toggle
+  document.querySelectorAll('.fav').forEach(f=>{
+    f.addEventListener('click', ()=>{
+      f.classList.toggle('liked');
+      f.textContent = f.classList.contains('liked') ? '♥' : '♡';
+      f.style.transform = 'scale(1.05)';
+      setTimeout(()=> f.style.transform = '',160);
+    });
+  });
+</script>
+</body>
+</html>
